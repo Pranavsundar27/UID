@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About Us – TripNest</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    .about-hero {
+      padding-top: 68px;
+      background:
+        linear-gradient(to right, rgba(10,25,18,0.85) 0%, rgba(10,25,18,0.40) 100%),
+        url('https://images.unsplash.com/photo-1530521954074-e64f6810b32d?w=1600&q=80') center/cover no-repeat;
+      padding: 120px 60px 80px;
+      color: #fff;
+    }
+    .about-hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.2rem; max-width: 560px;
+      margin-bottom: 16px; line-height: 1.2;
+    }
+    .about-hero p { color: rgba(255,255,255,0.75); max-width: 480px; line-height: 1.75; }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px; align-items: center;
+      padding: 80px 60px;
+    }
+    .about-grid.reverse { direction: rtl; }
+    .about-grid.reverse > * { direction: ltr; }
+
+    .about-grid img {
+      width: 100%; height: 380px;
+      object-fit: cover; border-radius: 16px;
+      box-shadow: 0 16px 40px rgba(30,58,47,0.14);
+    }
+    .about-text h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem; color: #1e3a2f; margin: 10px 0 16px;
+    }
+    .about-text p { color: #7a7a6e; line-height: 1.8; font-size: 0.97rem; margin-bottom: 16px; }
+
+    .values-section { background: #f5f0e8; padding: 70px 60px; }
+    .values-section h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem; color: #1e3a2f;
+      text-align: center; margin-bottom: 44px;
+    }
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 24px;
+    }
+    .value-card {
+      background: #fff; border-radius: 16px;
+      padding: 32px 24px; text-align: center;
+      box-shadow: 0 6px 20px rgba(30,58,47,0.07);
+      transition: transform 0.3s;
+    }
+    .value-card:hover { transform: translateY(-4px); }
+    .value-icon { font-size: 2.2rem; margin-bottom: 14px; }
+    .value-card h4 { font-family: 'Playfair Display', serif; color: #1e3a2f; margin-bottom: 8px; font-size: 1.1rem; }
+    .value-card p { color: #7a7a6e; font-size: 0.85rem; line-height: 1.65; }
+
+    @media (max-width: 900px) {
+      .about-hero { padding: 100px 22px 60px; }
+      .about-grid, .about-grid.reverse { grid-template-columns: 1fr; gap: 30px; padding: 50px 22px; direction: ltr; }
+      .values-section { padding: 50px 22px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="index.html">Trip<span>Nest</span></a>
+  <ul id="navMenu">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="destinations.html">Destinations</a></li>
+    <li><a href="about.html" class="active-link">About Us</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="payment.html">💳 Payment</a></li>
+    <li><a href="signin.html" id="navAuthLink">Sign In</a></li>
+    <li><a href="booking.html" class="nav-btn">Book Now</a></li>
+  </ul>
+  <button class="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="about-hero">
+  <h1>We Live & Breathe Travel</h1>
+  <p>TripNest was founded by passionate travelers who believed every journey should be unforgettable. Since 2009, we have been crafting meaningful travel experiences for curious souls worldwide.</p>
+</div>
+
+<div class="about-grid">
+  <img src="https://images.unsplash.com/photo-1527631746610-bca00a040d60?w=800&q=80" alt="Our Story">
+  <div class="about-text">
+    <span class="section-tag">Our Story</span>
+    <h2>From Passion to Purpose</h2>
+    <p>It started with a backpack and a dream. Our founders traveled 40 countries and realized that the best journeys happen when someone local guides you through the hidden corners of a destination.</p>
+    <p>Today, TripNest operates across 120+ destinations with a team of 200+ expert guides who call these places home. Every tour we design is built on deep local knowledge, genuine care, and a relentless pursuit of the extraordinary.</p>
+  </div>
+</div>
+
+<div class="about-grid reverse" style="background:#f5f0e8">
+  <img src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=800&q=80" alt="Our Mission">
+  <div class="about-text">
+    <span class="section-tag">Our Mission</span>
+    <h2>Travel That Transforms</h2>
+    <p>We believe travel is more than sightseeing — it's about connection, growth, and stories you'll tell for a lifetime. Our mission is to make transformative travel accessible to every curious soul.</p>
+    <p>We partner only with sustainable, community-based operators who share our values. When you travel with TripNest, you give back to the destinations you explore.</p>
+  </div>
+</div>
+
+<div class="values-section">
+  <h2>What We Stand For</h2>
+  <div class="values-grid">
+    <div class="value-card">
+      <div class="value-icon">🌿</div>
+      <h4>Sustainability</h4>
+      <p>We partner with eco-friendly operators to protect the destinations we love.</p>
+    </div>
+    <div class="value-card">
+      <div class="value-icon">🤝</div>
+      <h4>Community</h4>
+      <p>Every tour supports local communities and keeps tourism dollars where they belong.</p>
+    </div>
+    <div class="value-card">
+      <div class="value-icon">⭐</div>
+      <h4>Excellence</h4>
+      <p>We are obsessed with quality — from your first inquiry to your final farewell.</p>
+    </div>
+    <div class="value-card">
+      <div class="value-icon">💛</div>
+      <h4>Authenticity</h4>
+      <p>Real experiences with real people. No tourist traps — just genuine discovery.</p>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <a class="logo" href="index.html">Trip<span>Nest</span></a>
+  <p>© 2025 TripNest. All rights reserved.</p>
+  <p>Your trusted travel partner for unforgettable journeys.</p>
+  
+</footer>
+
+<script src="tours.js"></script>
+<script src="validate.js"></script>
+<script>
+(function(){
+  try {
+    var u = JSON.parse(localStorage.getItem('tn_current_user') || 'null');
+    var l = document.getElementById('navAuthLink');
+    if (!l) return;
+    if (u) { l.textContent = '\u{1F464} ' + u.fname; l.href = 'signin.html'; }
+    else { l.textContent = 'Sign In'; l.href = 'signin.html'; }
+  } catch(e) {}
+})();
+</script>
+</body>
+</html>

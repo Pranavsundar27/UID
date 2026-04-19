@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tour Detail – TripNest</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    .back-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: none; border: none; color: #c8933a;
+      font-family: inherit; font-size: 0.92rem; cursor: pointer;
+      padding: 20px 60px; text-decoration: none; transition: gap 0.2s;
+    }
+    .back-btn:hover { gap: 12px; }
+    .detail-hero { height: 480px; position: relative; overflow: hidden; }
+    .detail-hero img { width: 100%; height: 100%; object-fit: cover; }
+    .detail-hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(10,25,18,0.80) 0%, transparent 60%);
+      display: flex; align-items: flex-end; padding: 40px 60px;
+    }
+    .detail-hero-overlay h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem; color: #fff; max-width: 600px;
+    }
+    .detail-body {
+      display: grid; grid-template-columns: 1fr 360px;
+      gap: 40px; padding: 50px 60px; align-items: start;
+    }
+    .detail-meta { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 28px; }
+    .detail-meta span {
+      background: #f5f0e8; padding: 8px 16px;
+      border-radius: 50px; font-size: 0.85rem; color: #1e3a2f; font-weight: 500;
+    }
+    .detail-info h2 { font-family: 'Playfair Display', serif; font-size: 1.6rem; color: #1e3a2f; margin-bottom: 14px; }
+    .detail-info p { color: #7a7a6e; line-height: 1.8; font-size: 0.97rem; margin-bottom: 28px; }
+    .highlights h3 { font-family: 'Playfair Display', serif; color: #1e3a2f; font-size: 1.2rem; margin-bottom: 14px; }
+    .highlights ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .highlights ul li { display: flex; align-items: center; gap: 10px; font-size: 0.92rem; }
+    .highlights ul li::before {
+      content: '✓'; background: #c8933a; color: #fff;
+      width: 22px; height: 22px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.7rem; font-weight: 700; flex-shrink: 0;
+    }
+    .detail-sidebar {
+      background: #fff; border-radius: 16px;
+      padding: 30px; box-shadow: 0 8px 28px rgba(30,58,47,0.10);
+      position: sticky; top: 90px;
+    }
+    .price-big { font-family: 'Playfair Display', serif; font-size: 2.4rem; color: #1e3a2f; }
+    .price-big span { font-size: 1rem; color: #7a7a6e; font-family: 'DM Sans', sans-serif; }
+    .detail-sidebar > p { color: #7a7a6e; font-size: 0.85rem; margin: 8px 0 20px; }
+    .detail-sidebar .btn-primary { width: 100%; text-align: center; display: block; padding: 14px; }
+    @media (max-width: 900px) {
+      .detail-body { grid-template-columns: 1fr; padding: 30px 22px; }
+      .detail-hero-overlay { padding: 24px 22px; }
+      .detail-hero-overlay h1 { font-size: 2rem; }
+      .back-btn { padding: 16px 22px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="index.html">Trip<span>Nest</span></a>
+  <ul id="navMenu">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="destinations.html" class="active-link">Destinations</a></li>
+    <li><a href="about.html">About Us</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="payment.html">💳 Payment</a></li>
+    <li><a href="signin.html" id="navAuthLink">Sign In</a></li>
+    <li><a href="booking.html" class="nav-btn">Book Now</a></li>
+  </ul>
+  <button class="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div style="padding-top:68px">
+  <a class="back-btn" href="destinations.html">← Back to Destinations</a>
+  <div class="detail-hero">
+    <img id="detailImg" src="" alt="">
+    <div class="detail-hero-overlay">
+      <h1 id="detailTitle"></h1>
+    </div>
+  </div>
+  <div class="detail-body">
+    <div class="detail-info">
+      <div class="detail-meta" id="detailMeta"></div>
+      <h2>About This Tour</h2>
+      <p id="detailDesc"></p>
+      <div class="highlights">
+        <h3>Tour Highlights</h3>
+        <ul id="detailHighlights"></ul>
+      </div>
+    </div>
+    <div class="detail-sidebar">
+      <div class="price-big" id="detailPrice"></div>
+      <p>per person, all taxes included</p>
+      <a id="bookBtn" href="booking.html" class="btn-primary">Book This Tour →</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <a class="logo" href="index.html">Trip<span>Nest</span></a>
+  <p>© 2025 TripNest. All rights reserved.</p>
+  <p>Your trusted travel partner for unforgettable journeys.</p>
+  
+</footer>
+
+<script src="tours.js"></script>
+<script src="validate.js"></script>
+<script>
+window.onload = function() {
+  var params = new URLSearchParams(window.location.search);
+  var id = parseInt(params.get('id'));
+  var tour = tours.find(function(t) { return t.id === id; });
+  if (!tour) { window.location.href = 'destinations.html'; return; }
+
+  document.title = tour.title + ' – TripNest';
+  document.getElementById('detailImg').src = tour.img;
+  document.getElementById('detailImg').alt = tour.title;
+  document.getElementById('detailTitle').textContent = tour.title;
+  document.getElementById('detailDesc').textContent = tour.desc;
+  document.getElementById('detailPrice').innerHTML = tour.price + ' <span>/ person</span>';
+  document.getElementById('bookBtn').href = 'booking.html?tour=' + encodeURIComponent(tour.title);
+
+  document.getElementById('detailMeta').innerHTML =
+    '<span>📍 ' + tour.location + '</span>' +
+    '<span>⏱ ' + tour.days + '</span>' +
+    '<span>👥 ' + tour.group + '</span>' +
+    '<span>✅ ' + tour.includes + '</span>';
+
+  var hl = document.getElementById('detailHighlights');
+  tour.highlights.forEach(function(h) {
+    hl.innerHTML += '<li>' + h + '</li>';
+  });
+};
+</script>
+<script>
+(function(){
+  try {
+    var u = JSON.parse(localStorage.getItem('tn_current_user') || 'null');
+    var l = document.getElementById('navAuthLink');
+    if (!l) return;
+    if (u) { l.textContent = '\u{1F464} ' + u.fname; l.href = 'signin.html'; }
+    else { l.textContent = 'Sign In'; l.href = 'signin.html'; }
+  } catch(e) {}
+})();
+</script>
+</body>
+</html>

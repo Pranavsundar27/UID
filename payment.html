@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Payment – TripNest</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    body { background: #f5f0e8; }
+
+    .payment-wrapper {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+
+    .payment-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      color: #c8933a;
+      text-decoration: none;
+      margin-bottom: 32px;
+      display: block;
+      text-align: center;
+    }
+    .payment-logo span { color: #1e3a2f; }
+
+    /* ── STEP 1: Enter Booking ID ── */
+    .booking-id-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 40px;
+      width: 100%;
+      max-width: 480px;
+      box-shadow: 0 8px 32px rgba(30,58,47,0.12);
+      text-align: center;
+    }
+
+    .booking-id-card .lock-icon { font-size: 2.8rem; margin-bottom: 12px; }
+
+    .booking-id-card h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.7rem;
+      color: #1e3a2f;
+      margin-bottom: 8px;
+    }
+
+    .booking-id-card p {
+      color: #7a7a6e;
+      font-size: 0.92rem;
+      line-height: 1.65;
+      margin-bottom: 28px;
+    }
+
+    .booking-id-card p span {
+      background: #f5f0e8;
+      color: #c8933a;
+      font-weight: 500;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 0.85rem;
+    }
+
+    .id-input-wrap { position: relative; margin-bottom: 8px; }
+
+    .id-input-wrap input {
+      width: 100%;
+      padding: 14px 18px;
+      border: 2px solid #e0dbd0;
+      border-radius: 12px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-align: center;
+      text-transform: uppercase;
+      outline: none;
+      transition: border-color 0.25s;
+      color: #1e3a2f;
+    }
+    .id-input-wrap input:focus { border-color: #c8933a; }
+    .id-input-wrap input.error-border { border-color: #b84a2e; }
+
+    .id-error { color: #b84a2e; font-size: 0.80rem; margin-bottom: 16px; display: none; }
+
+    /* ── PAYMENT CARD ── */
+    .payment-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 36px 40px;
+      width: 100%;
+      max-width: 520px;
+      box-shadow: 0 8px 32px rgba(30,58,47,0.12);
+      display: none;
+    }
+
+    .booking-summary {
+      background: #f5f0e8;
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin-bottom: 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .booking-summary .bid {
+      font-size: 0.78rem;
+      color: #7a7a6e;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .booking-summary .bid strong {
+      display: block;
+      font-size: 1rem;
+      color: #1e3a2f;
+      font-weight: 600;
+      letter-spacing: 2px;
+    }
+    .booking-summary .amount-due {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      color: #c8933a;
+    }
+    .booking-summary .amount-due span {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.78rem;
+      color: #7a7a6e;
+    }
+
+    /* Payment method tabs */
+    .pay-tabs {
+      display: flex;
+      border-bottom: 2px solid #f0ece4;
+      margin-bottom: 24px;
+      gap: 0;
+    }
+
+    .pay-tab {
+      flex: 1;
+      padding: 12px 10px;
+      text-align: center;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: #7a7a6e;
+      border: none;
+      background: none;
+      font-family: inherit;
+      border-bottom: 3px solid transparent;
+      margin-bottom: -2px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .pay-tab.active { color: #1e3a2f; border-bottom-color: #c8933a; }
+
+    /* UPI section */
+    .pay-section { display: none; }
+    .pay-section.active { display: block; }
+
+    .upi-options { display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px; }
+
+    .upi-option {
+      display: flex; align-items: center; gap: 14px;
+      padding: 14px 16px;
+      border: 2px solid #e0dbd0;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .upi-option:hover { border-color: #c8933a; background: #fffdf7; }
+    .upi-option.selected { border-color: #c8933a; background: #fffbf4; }
+
+    .upi-option input[type="radio"] { accent-color: #c8933a; width: 16px; height: 16px; }
+
+    .upi-logo {
+      width: 40px; height: 28px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .upi-label { font-size: 0.92rem; font-weight: 500; color: #2c2c2c; }
+    .upi-label small { display: block; color: #7a7a6e; font-size: 0.78rem; font-weight: 400; }
+
+    .upi-id-group { margin-bottom: 20px; }
+    .upi-id-group label {
+      display: block;
+      font-size: 0.77rem; font-weight: 500;
+      text-transform: uppercase; letter-spacing: 1px;
+      color: #7a7a6e; margin-bottom: 8px;
+    }
+    .upi-id-group input {
+      width: 100%; padding: 12px 16px;
+      border: 1.5px solid #e0dbd0; border-radius: 10px;
+      font-family: inherit; font-size: 0.93rem;
+      outline: none; transition: border-color 0.25s;
+      background: #fffdf7;
+    }
+    .upi-id-group input:focus { border-color: #c8933a; }
+    .upi-id-group input.error-border { border-color: #b84a2e; }
+    .field-error { color: #b84a2e; font-size: 0.78rem; margin-top: 5px; display: none; }
+
+    /* Net Banking */
+    .bank-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .bank-option {
+      display: flex; align-items: center; gap: 10px;
+      padding: 12px 14px;
+      border: 2px solid #e0dbd0; border-radius: 10px;
+      cursor: pointer; transition: border-color 0.2s, background 0.2s;
+    }
+    .bank-option:hover { border-color: #c8933a; background: #fffdf7; }
+    .bank-option.selected { border-color: #c8933a; background: #fffbf4; }
+    .bank-option input[type="radio"] { accent-color: #c8933a; width: 15px; height: 15px; }
+    .bank-name { font-size: 0.85rem; font-weight: 500; color: #2c2c2c; }
+
+    .bank-error { color: #b84a2e; font-size: 0.78rem; margin-bottom: 14px; display: none; }
+
+    /* Netbanking account fields */
+    .net-fields { margin-bottom: 20px; }
+    .net-fields .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .net-fields .form-group { margin-bottom: 14px; }
+    .net-fields label {
+      display: block; font-size: 0.77rem; font-weight: 500;
+      text-transform: uppercase; letter-spacing: 1px;
+      color: #7a7a6e; margin-bottom: 6px;
+    }
+    .net-fields input, .net-fields select {
+      width: 100%; padding: 11px 14px;
+      border: 1.5px solid #e0dbd0; border-radius: 10px;
+      font-family: inherit; font-size: 0.9rem;
+      outline: none; transition: border-color 0.25s;
+      background: #fffdf7;
+    }
+    .net-fields input:focus, .net-fields select:focus { border-color: #c8933a; }
+    .net-fields input.error-border { border-color: #b84a2e; }
+
+    /* Pay button */
+    .pay-now-btn {
+      width: 100%; background: #c8933a; color: #fff;
+      border: none; padding: 15px; border-radius: 50px;
+      font-family: inherit; font-size: 1rem; font-weight: 500;
+      cursor: pointer; transition: background 0.25s;
+      margin-top: 4px;
+    }
+    .pay-now-btn:hover { background: #b84a2e; }
+
+    .secure-note {
+      text-align: center; margin-top: 14px;
+      font-size: 0.78rem; color: #7a7a6e;
+    }
+    .secure-note span { color: #1e3a2f; font-weight: 500; }
+
+    /* ── SUCCESS ── */
+    .payment-success {
+      background: #fff;
+      border-radius: 16px;
+      padding: 50px 40px;
+      width: 100%; max-width: 480px;
+      box-shadow: 0 8px 32px rgba(30,58,47,0.12);
+      text-align: center;
+      display: none;
+    }
+    .payment-success .success-icon { font-size: 4rem; margin-bottom: 16px; }
+    .payment-success h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem; color: #1e3a2f; margin-bottom: 12px;
+    }
+    .payment-success p { color: #7a7a6e; line-height: 1.7; max-width: 360px; margin: 0 auto 28px; }
+    .payment-success .txn-id {
+      background: #f5f0e8;
+      border-radius: 8px;
+      padding: 12px 20px;
+      font-size: 0.85rem;
+      color: #7a7a6e;
+      margin-bottom: 24px;
+    }
+    .payment-success .txn-id strong { color: #1e3a2f; display: block; font-size: 1rem; letter-spacing: 1px; }
+
+    .footer-pay {
+      text-align: center;
+      margin-top: 28px;
+      color: rgba(255,255,255,0.50);
+      font-size: 0.82rem;
+    }
+    .footer-pay a { color: #c8933a; text-decoration: none; }
+
+    @media (max-width: 540px) {
+      .bank-grid { grid-template-columns: 1fr; }
+      .net-fields .form-row { grid-template-columns: 1fr; }
+      .payment-card { padding: 28px 22px; }
+      .booking-id-card { padding: 32px 22px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="payment-wrapper">
+
+  <a class="payment-logo" href="index.html">Trip<span>Nest</span></a>
+
+  <!-- STEP 1: Enter Booking ID -->
+  <div class="booking-id-card" id="stepBookingId">
+    <div class="lock-icon">🔐</div>
+    <h2>Enter Your Booking ID</h2>
+    <p>You would have received your Booking ID via SMS or email after your booking request was confirmed.<br><br>Format: <span>TN-XXXXXX</span></p>
+    <div class="id-input-wrap">
+      <input type="text" id="bookingIdInput" placeholder="TN-000000" maxlength="9" oninput="formatBookingId(this)">
+    </div>
+    <p class="id-error" id="idError">Please enter a valid Booking ID (e.g. TN-123456).</p>
+    <br>
+    <button class="pay-now-btn" onclick="verifyBookingId()">Proceed to Payment →</button>
+  </div>
+
+  <!-- STEP 2: Payment Form -->
+  <div class="payment-card" id="stepPayment">
+
+    <div class="booking-summary">
+      <div class="bid">Booking ID <strong id="summaryBid"></strong></div>
+      <div>
+        <div class="amount-due" id="summaryAmount">₹1,76,400</div>
+        <div style="font-size:0.75rem;color:#7a7a6e;text-align:right">Total Amount Due</div>
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="pay-tabs">
+      <button class="pay-tab active" onclick="switchTab('upi', this)">📱 UPI</button>
+      <button class="pay-tab" onclick="switchTab('netbanking', this)">🏦 Net Banking</button>
+    </div>
+
+    <!-- UPI Section -->
+    <div class="pay-section active" id="sec-upi">
+      <div class="upi-options">
+        <label class="upi-option" onclick="selectUpi(this)">
+          <input type="radio" name="upi_app" value="gpay">
+          <img class="upi-logo" src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/Google_Pay_Logo.svg/512px-Google_Pay_Logo.svg.png" alt="GPay">
+          <div class="upi-label">Google Pay <small>Pay using GPay UPI ID</small></div>
+        </label>
+        <label class="upi-option" onclick="selectUpi(this)">
+          <input type="radio" name="upi_app" value="phonepe">
+          <img class="upi-logo" src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/PhonePe_Logo.svg/512px-PhonePe_Logo.svg.png" alt="PhonePe">
+          <div class="upi-label">PhonePe <small>Pay using PhonePe UPI ID</small></div>
+        </label>
+        <label class="upi-option" onclick="selectUpi(this)">
+          <input type="radio" name="upi_app" value="paytm">
+          <img class="upi-logo" src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Paytm_Logo_%28standalone%29.svg/512px-Paytm_Logo_%28standalone%29.svg.png" alt="Paytm">
+          <div class="upi-label">Paytm <small>Pay using Paytm UPI ID</small></div>
+        </label>
+      </div>
+
+      <div class="upi-id-group">
+        <label>Your UPI ID *</label>
+        <input type="text" id="upiId" placeholder="yourname@upi">
+        <div class="field-error" id="upiIdError">Please enter a valid UPI ID (e.g. name@upi).</div>
+      </div>
+
+      <button class="pay-now-btn" onclick="submitUpi()">Pay Now ₹<span id="payAmtUpi"></span></button>
+      <p class="secure-note">🔒 <span>100% Secure</span> — Powered by TripNest Pay</p>
+    </div>
+
+    <!-- Net Banking Section -->
+    <div class="pay-section" id="sec-netbanking">
+      <p style="font-size:0.85rem;color:#7a7a6e;margin-bottom:16px">Select your bank to proceed:</p>
+      <div class="bank-grid">
+        <label class="bank-option" onclick="selectBank(this)">
+          <input type="radio" name="bank" value="sbi">
+          <span class="bank-name">🏦 SBI</span>
+        </label>
+        <label class="bank-option" onclick="selectBank(this)">
+          <input type="radio" name="bank" value="hdfc">
+          <span class="bank-name">🏦 HDFC Bank</span>
+        </label>
+        <label class="bank-option" onclick="selectBank(this)">
+          <input type="radio" name="bank" value="icici">
+          <span class="bank-name">🏦 ICICI Bank</span>
+        </label>
+        <label class="bank-option" onclick="selectBank(this)">
+          <input type="radio" name="bank" value="axis">
+          <span class="bank-name">🏦 Axis Bank</span>
+        </label>
+        <label class="bank-option" onclick="selectBank(this)">
+          <input type="radio" name="bank" value="kotak">
+          <span class="bank-name">🏦 Kotak Bank</span>
+        </label>
+        <label class="bank-option" onclick="selectBank(this)">
+          <input type="radio" name="bank" value="pnb">
+          <span class="bank-name">🏦 Punjab National</span>
+        </label>
+      </div>
+      <p class="bank-error" id="bankError">Please select a bank to continue.</p>
+
+      <div class="net-fields" id="netFields" style="display:none">
+        <div class="form-group">
+          <label>Account Holder Name *</label>
+          <input type="text" id="netName" placeholder="As per bank records">
+          <div class="field-error" id="netNameError">Please enter account holder name.</div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Account Number *</label>
+            <input type="text" id="netAccNo" placeholder="Enter account number" maxlength="18">
+            <div class="field-error" id="netAccError">Please enter a valid account number.</div>
+          </div>
+          <div class="form-group">
+            <label>IFSC Code *</label>
+            <input type="text" id="netIfsc" placeholder="SBIN0001234" maxlength="11" style="text-transform:uppercase">
+            <div class="field-error" id="netIfscError">Enter valid IFSC (e.g. SBIN0001234).</div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Net Banking Password *</label>
+          <input type="password" id="netPass" placeholder="Enter your net banking password">
+          <div class="field-error" id="netPassError">Please enter your net banking password.</div>
+        </div>
+      </div>
+
+      <button class="pay-now-btn" onclick="submitNetBanking()">Pay Now ₹<span id="payAmtNet"></span></button>
+      <p class="secure-note">🔒 <span>100% Secure</span> — Powered by TripNest Pay</p>
+    </div>
+
+  </div>
+
+  <!-- SUCCESS -->
+  <div class="payment-success" id="stepSuccess">
+    <div class="success-icon">✅</div>
+    <h2>Payment Successful!</h2>
+    <p>Your tour has been confirmed. Have a wonderful journey with TripNest!</p>
+    <div class="txn-id">
+      Transaction ID<strong id="txnIdDisplay"></strong>
+    </div>
+    <a href="index.html" class="btn-primary">Back to Home</a>
+  </div>
+
+  <div class="footer-pay">
+    <a href="index.html">← Back to TripNest Home</a> &nbsp;|&nbsp; Need help? <a href="contact.html">Contact Us</a>
+  </div>
+
+</div>
+
+<script src="tours.js"></script>
+<script src="validate.js"></script>
+<script>
+
+// ── DEMO: valid booking IDs mapped to tour + amount ──
+var validBookings = {
+  'TN-100001': { tour: 'Paradise Island Retreat',  amount: '2,09,900' },
+  'TN-100002': { tour: 'Greek Island Sunset Tour',  amount: '1,59,500' },
+  'TN-100003': { tour: 'Cherry Blossom Journey',    amount: '2,60,400' },
+  'TN-100004': { tour: 'Desert & Medina Explorer',  amount: '1,21,800' },
+  'TN-100005': { tour: 'Temples & Rice Terraces',   amount: '1,38,600' },
+  'TN-100006': { tour: 'End of the World Trek',     amount: '3,19,200' },
+  'TN-100007': { tour: 'Ancient Wonders Tour',      amount: '1,76,400' },
+  'TN-100008': { tour: 'Mediterranean Dream',       amount: '2,31,000' },
+  'TN-100009': { tour: 'Northern Lights Expedition',amount: '2,68,800' },
+  'TN-100010': { tour: 'Amazon Jungle Adventure',   amount: '1,93,200' },
+  'TN-100011': { tour: 'Rajasthan Royal Tour',      amount: '1,13,400' },
+  'TN-100012': { tour: 'Safari Sunrise Experience', amount: '3,44,400' },
+  'TN-100013': { tour: 'Swiss Alps Winter Escape',  amount: '3,28,500' },
+  'TN-100014': { tour: 'Angkor & Mekong Discovery', amount: '1,47,000' },
+  'TN-100015': { tour: 'Iceland Fire & Ice Tour',   amount: '2,94,000' },
+  'TN-100016': { tour: 'Vietnam Coast to Coast',    amount: '1,68,000' }
+};
+
+var currentBid = '';
+var currentAmount = '';
+
+// Format input as TN-XXXXXX
+function formatBookingId(input) {
+  var val = input.value.toUpperCase().replace(/[^A-Z0-9-]/g, '');
+  if (val.length >= 2 && val[2] !== '-') {
+    val = val.slice(0, 2) + '-' + val.slice(2);
+  }
+  input.value = val;
+  input.classList.remove('error-border');
+  document.getElementById('idError').style.display = 'none';
+}
+
+// Verify Booking ID
+function verifyBookingId() {
+  var bid = document.getElementById('bookingIdInput').value.trim().toUpperCase();
+  var re = /^TN-\d{6}$/;
+  if (!re.test(bid)) {
+    document.getElementById('bookingIdInput').classList.add('error-border');
+    document.getElementById('idError').style.display = 'block';
+    return;
+  }
+  if (!validBookings[bid]) {
+    document.getElementById('bookingIdInput').classList.add('error-border');
+    document.getElementById('idError').textContent = 'Booking ID not found. Please check and try again.';
+    document.getElementById('idError').style.display = 'block';
+    return;
+  }
+
+  // Valid — move to payment step
+  currentBid = bid;
+  currentAmount = validBookings[bid].amount;
+
+  document.getElementById('summaryBid').textContent = bid;
+  document.getElementById('summaryAmount').innerHTML = '₹' + currentAmount;
+  document.getElementById('payAmtUpi').textContent = currentAmount;
+  document.getElementById('payAmtNet').textContent = currentAmount;
+
+  document.getElementById('stepBookingId').style.display = 'none';
+  document.getElementById('stepPayment').style.display = 'block';
+  window.scrollTo(0, 0);
+}
+
+// Switch UPI / Net Banking tabs
+function switchTab(tab, btn) {
+  document.querySelectorAll('.pay-tab').forEach(function(t) { t.classList.remove('active'); });
+  document.querySelectorAll('.pay-section').forEach(function(s) { s.classList.remove('active'); });
+  btn.classList.add('active');
+  document.getElementById('sec-' + tab).classList.add('active');
+}
+
+// Select UPI option highlight
+function selectUpi(label) {
+  document.querySelectorAll('.upi-option').forEach(function(l) { l.classList.remove('selected'); });
+  label.classList.add('selected');
+}
+
+// Select Bank highlight + show fields
+function selectBank(label) {
+  document.querySelectorAll('.bank-option').forEach(function(l) { l.classList.remove('selected'); });
+  label.classList.add('selected');
+  document.getElementById('bankError').style.display = 'none';
+  document.getElementById('netFields').style.display = 'block';
+}
+
+// ── UPI VALIDATION & SUBMIT ──
+function submitUpi() {
+  var valid = true;
+
+  // Check app selected
+  var appSelected = document.querySelector('input[name="upi_app"]:checked');
+  if (!appSelected) {
+    alert('Please select a UPI app first.');
+    return;
+  }
+
+  // Validate UPI ID format: something@something
+  var upiVal = document.getElementById('upiId').value.trim();
+  var upiRe = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9]+$/;
+  var upiOk = upiRe.test(upiVal);
+  document.getElementById('upiId').classList.toggle('error-border', !upiOk);
+  document.getElementById('upiIdError').style.display = upiOk ? 'none' : 'block';
+  if (!upiOk) valid = false;
+
+  if (valid) showSuccess();
+}
+
+// ── NET BANKING VALIDATION & SUBMIT ──
+function submitNetBanking() {
+  var valid = true;
+
+  // Bank selected?
+  var bankSelected = document.querySelector('input[name="bank"]:checked');
+  if (!bankSelected) {
+    document.getElementById('bankError').style.display = 'block';
+    valid = false;
+  } else {
+    document.getElementById('bankError').style.display = 'none';
+  }
+
+  if (!bankSelected) { return; } // stop here if no bank
+
+  // Account holder name
+  var name = document.getElementById('netName').value.trim();
+  var nameOk = name.length >= 3;
+  document.getElementById('netName').classList.toggle('error-border', !nameOk);
+  document.getElementById('netNameError').style.display = nameOk ? 'none' : 'block';
+  if (!nameOk) valid = false;
+
+  // Account number (9–18 digits)
+  var acc = document.getElementById('netAccNo').value.trim();
+  var accOk = /^\d{9,18}$/.test(acc);
+  document.getElementById('netAccNo').classList.toggle('error-border', !accOk);
+  document.getElementById('netAccError').style.display = accOk ? 'none' : 'block';
+  if (!accOk) valid = false;
+
+  // IFSC (11 chars: 4 letters + 0 + 6 alphanumeric)
+  var ifsc = document.getElementById('netIfsc').value.trim().toUpperCase();
+  document.getElementById('netIfsc').value = ifsc;
+  var ifscOk = /^[A-Z]{4}0[A-Z0-9]{6}$/.test(ifsc);
+  document.getElementById('netIfsc').classList.toggle('error-border', !ifscOk);
+  document.getElementById('netIfscError').style.display = ifscOk ? 'none' : 'block';
+  if (!ifscOk) valid = false;
+
+  // Password not empty
+  var pass = document.getElementById('netPass').value;
+  var passOk = pass.length >= 4;
+  document.getElementById('netPass').classList.toggle('error-border', !passOk);
+  document.getElementById('netPassError').style.display = passOk ? 'none' : 'block';
+  if (!passOk) valid = false;
+
+  if (valid) showSuccess();
+}
+
+// ── SHOW SUCCESS ──
+function showSuccess() {
+  // Generate random transaction ID
+  var txnId = 'TXN' + Date.now().toString().slice(-8).toUpperCase();
+  document.getElementById('txnIdDisplay').textContent = txnId;
+
+  document.getElementById('stepPayment').style.display = 'none';
+  document.getElementById('stepSuccess').style.display = 'block';
+  window.scrollTo(0, 0);
+}
+
+</script>
+</body>
+</html>

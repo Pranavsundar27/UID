@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Book a Tour – TripNest</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    .booking-wrap {
+      display: grid; grid-template-columns: 1fr 1.4fr;
+      gap: 50px; padding: 60px; align-items: start; background: #f5f0e8;
+    }
+    .booking-steps { display: flex; flex-direction: column; gap: 24px; }
+    .step { display: flex; gap: 16px; align-items: flex-start; }
+    .step-num {
+      min-width: 40px; height: 40px; border-radius: 50%;
+      background: #c8933a; color: #fff;
+      font-family: 'Playfair Display', serif; font-size: 1rem;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .step-text h4 { font-size: 0.97rem; font-weight: 500; color: #1e3a2f; margin-bottom: 4px; }
+    .step-text p { font-size: 0.85rem; color: #7a7a6e; line-height: 1.6; }
+    .booking-form-card {
+      background: #fff; border-radius: 16px;
+      padding: 40px; box-shadow: 0 8px 28px rgba(30,58,47,0.10);
+    }
+    .booking-form-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.55rem; color: #1e3a2f; margin-bottom: 28px;
+    }
+    .booking-confirm {
+      display: none; text-align: center; padding: 50px 20px;
+    }
+    .booking-confirm .confirm-icon { font-size: 4rem; margin-bottom: 16px; }
+    .booking-confirm h2 { font-family: 'Playfair Display', serif; font-size: 2rem; color: #1e3a2f; margin-bottom: 12px; }
+    .booking-confirm p { color: #7a7a6e; line-height: 1.7; max-width: 400px; margin: 0 auto 28px; }
+    @media (max-width: 900px) {
+      .booking-wrap { grid-template-columns: 1fr; gap: 30px; padding: 40px 22px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="index.html">Trip<span>Nest</span></a>
+  <ul id="navMenu">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="destinations.html">Destinations</a></li>
+    <li><a href="about.html">About Us</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="payment.html">💳 Payment</a></li>
+    <li><a href="signin.html" id="navAuthLink">Sign In</a></li>
+    <li><a href="booking.html" class="nav-btn active-link">Book Now</a></li>
+  </ul>
+  <button class="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div style="padding-top:68px">
+  <div class="page-hero">
+    <span class="section-tag">Book a Tour</span>
+    <h1>Ready for Your Adventure?</h1>
+    <p>Fill the form and our team will confirm your booking within 24 hours.</p>
+  </div>
+
+  <div class="booking-wrap">
+    <div>
+      <span class="section-tag">How It Works</span>
+      <h2 class="section-title" style="margin-bottom:30px">3 Easy Steps</h2>
+      <div class="booking-steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-text"><h4>Fill the Form</h4><p>Share your travel details and preferences with us.</p></div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-text"><h4>Get a Custom Plan</h4><p>Our experts build a personalized itinerary for you.</p></div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-text"><h4>Confirm & Travel</h4><p>Approve the plan, pay securely, and pack your bags!</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="booking-form-card">
+      <div id="bookingFormWrap">
+        <h3>Booking Request</h3>
+
+        <div class="form-row">
+          <div class="form-group" id="fg-fname">
+            <label>First Name *</label>
+            <input type="text" id="fname" placeholder="John">
+            <div class="error-msg"></div>
+          </div>
+          <div class="form-group" id="fg-lname">
+            <label>Last Name *</label>
+            <input type="text" id="lname" placeholder="Doe">
+            <div class="error-msg"></div>
+          </div>
+        </div>
+
+        <div class="form-group" id="fg-email">
+          <label>Email Address *</label>
+          <input type="email" id="bemail" placeholder="john@email.com">
+          <div class="error-msg"></div>
+        </div>
+
+        <div class="form-group" id="fg-phone">
+          <label>Phone Number *</label>
+          <input type="tel" id="bphone" placeholder="+91 98765 43210">
+          <div class="error-msg"></div>
+        </div>
+
+        <div class="form-group" id="fg-dest">
+          <label>Choose Destination *</label>
+          <select id="bdest">
+            <option value="">-- Select Destination --</option>
+          </select>
+          <div class="error-msg"></div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group" id="fg-date">
+            <label>Travel Date *</label>
+            <input type="date" id="bdate">
+            <div class="error-msg"></div>
+          </div>
+          <div class="form-group">
+            <label>Number of Travelers</label>
+            <select>
+              <option>1</option><option>2</option>
+              <option>3–5</option><option>6+</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group" id="fg-special">
+          <label>Special Requests (Optional)</label>
+          <textarea id="bspecial" rows="3" placeholder="Dietary needs, accessibility, etc."></textarea>
+          <div class="error-msg"></div>
+        </div>
+
+        <button class="form-submit" onclick="submitBooking()">Submit Booking ✈️</button>
+      </div>
+
+      <div class="booking-confirm" id="bookingConfirm">
+        <div class="confirm-icon">🎉</div>
+        <h2>Booking Confirmed!</h2>
+        <p>Thank you! We have received your booking request and will get back to you within 24 hours.</p>
+        <a href="index.html" class="btn-primary">Back to Home</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <a class="logo" href="index.html">Trip<span>Nest</span></a>
+  <p>© 2025 TripNest. All rights reserved.</p>
+  <p>Your trusted travel partner for unforgettable journeys.</p>
+  
+</footer>
+
+<script src="tours.js"></script>
+<script src="validate.js"></script>
+<script>
+// ── AUTH HELPERS ──
+function getCurrentUser() {
+  try { return JSON.parse(localStorage.getItem('tn_current_user') || 'null'); } catch(e) { return null; }
+}
+function updateNavAuth() {
+  var user = getCurrentUser();
+  var link = document.getElementById('navAuthLink');
+  if (!link) return;
+  if (user) {
+    link.textContent = '👤 ' + user.fname;
+    link.href = 'signin.html';
+  } else {
+    link.textContent = 'Sign In';
+    link.href = 'signin.html?from=' + encodeURIComponent(window.location.href);
+  }
+}
+
+// Populate destination dropdown from tours data
+window.onload = function() {
+  updateNavAuth();
+
+  // Auto-fill form if signed in
+  var user = getCurrentUser();
+  if (user) {
+    document.getElementById('fname').value = user.fname || '';
+    document.getElementById('lname').value = user.lname || '';
+    document.getElementById('bemail').value = user.email || '';
+    document.getElementById('bphone').value = user.phone || '';
+  }
+
+  var sel = document.getElementById('bdest');
+  tours.forEach(function(t) {
+    var opt = document.createElement('option');
+    opt.value = t.title;
+    opt.textContent = t.location + ' – ' + t.title;
+    sel.appendChild(opt);
+  });
+
+  // Pre-select if coming from detail page
+  var params = new URLSearchParams(window.location.search);
+  var tourName = params.get('tour');
+  if (tourName) {
+    for (var i = 0; i < sel.options.length; i++) {
+      if (sel.options[i].value === tourName) {
+        sel.selectedIndex = i;
+        break;
+      }
+    }
+  }
+};
+
+function submitBooking() {
+  var valid = true;
+
+  if (!validateRequired('fname', 'fg-fname', 'First name')) valid = false;
+  if (!validateRequired('lname', 'fg-lname', 'Last name')) valid = false;
+  if (!validateEmail('bemail', 'fg-email')) valid = false;
+  if (!validatePhone('bphone', 'fg-phone')) valid = false;
+  if (!validateSelect('bdest', 'fg-dest', 'destination')) valid = false;
+  if (!validateDate('bdate', 'fg-date')) valid = false;
+
+  if (valid) {
+    document.getElementById('bookingFormWrap').style.display = 'none';
+    document.getElementById('bookingConfirm').style.display = 'block';
+    window.scrollTo(0, 0);
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Destinations – TripNest</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    .filter-bar {
+      background: #fff;
+      padding: 20px 60px;
+      display: flex; gap: 12px; flex-wrap: wrap; align-items: center;
+      border-bottom: 1px solid #f0ece4;
+      position: sticky; top: 68px; z-index: 50;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+    }
+    .filter-search {
+      flex: 1; min-width: 220px;
+      padding: 10px 16px; border: 1.5px solid #e0dbd0;
+      border-radius: 50px; font-family: inherit;
+      font-size: 0.9rem; outline: none; transition: border-color 0.25s;
+    }
+    .filter-search:focus { border-color: #c8933a; }
+    .filter-btn {
+      padding: 10px 20px; border-radius: 50px;
+      border: 1.5px solid #e0dbd0; background: #fff;
+      font-family: inherit; font-size: 0.85rem;
+      cursor: pointer; color: #7a7a6e; transition: all 0.2s;
+    }
+    .filter-btn:hover, .filter-btn.active {
+      background: #1e3a2f; color: #fff; border-color: #1e3a2f;
+    }
+    .dest-grid-section { padding: 50px 60px; background: #fffdf7; }
+    .results-count { color: #7a7a6e; font-size: 0.88rem; margin-bottom: 24px; }
+    .no-results {
+      text-align: center; padding: 60px 20px; color: #7a7a6e; display: none;
+    }
+    .no-results .icon { font-size: 3rem; margin-bottom: 14px; }
+    .no-results h3 { font-family: 'Playfair Display', serif; color: #1e3a2f; margin-bottom: 8px; }
+    @media (max-width: 900px) {
+      .filter-bar { padding: 16px 22px; }
+      .dest-grid-section { padding: 40px 22px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="index.html">Trip<span>Nest</span></a>
+  <ul id="navMenu">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="destinations.html" class="active-link">Destinations</a></li>
+    <li><a href="about.html">About Us</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="payment.html">💳 Payment</a></li>
+    <li><a href="signin.html" id="navAuthLink">Sign In</a></li>
+    <li><a href="booking.html" class="nav-btn">Book Now</a></li>
+  </ul>
+  <button class="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div style="padding-top:68px">
+  <div class="page-hero">
+    <span class="section-tag">All Tours</span>
+    <h1>Explore Our Destinations</h1>
+    <p>Find your perfect tour from our collection of 16 handpicked destinations.</p>
+  </div>
+
+  <div class="filter-bar">
+    <input class="filter-search" type="text" id="destSearch" placeholder="🔍  Search destinations..." oninput="filterTours()">
+    <button class="filter-btn active" onclick="filterByCategory(this,'all')">All</button>
+    <button class="filter-btn" onclick="filterByCategory(this,'beach')">🏖 Beach</button>
+    <button class="filter-btn" onclick="filterByCategory(this,'adventure')">🏔 Adventure</button>
+    <button class="filter-btn" onclick="filterByCategory(this,'cultural')">🏛 Cultural</button>
+  </div>
+
+  <div class="dest-grid-section">
+    <p class="results-count" id="resultsCount"></p>
+    <div class="card-grid" id="allCards"></div>
+    <div class="no-results" id="noResults">
+      <div class="icon">🗺️</div>
+      <h3>No tours found</h3>
+      <p>Try a different search or filter.</p>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <a class="logo" href="index.html">Trip<span>Nest</span></a>
+  <p>© 2025 TripNest. All rights reserved.</p>
+  <p>Your trusted travel partner for unforgettable journeys.</p>
+  
+</footer>
+
+<script src="tours.js"></script>
+<script src="validate.js"></script>
+<script>
+var currentCategory = 'all';
+
+function renderCards() {
+  var filtered = tours.slice();
+
+  if (currentCategory !== 'all') {
+    filtered = filtered.filter(function(t) { return t.category === currentCategory; });
+  }
+
+  var searchVal = document.getElementById('destSearch').value.toLowerCase().trim();
+  if (searchVal) {
+    filtered = filtered.filter(function(t) {
+      return t.title.toLowerCase().includes(searchVal) ||
+             t.location.toLowerCase().includes(searchVal) ||
+             t.category.toLowerCase().includes(searchVal);
+    });
+  }
+
+  var container = document.getElementById('allCards');
+  var noRes = document.getElementById('noResults');
+  var count = document.getElementById('resultsCount');
+
+  if (filtered.length === 0) {
+    container.style.display = 'none';
+    noRes.style.display = 'block';
+    count.textContent = '';
+  } else {
+    container.style.display = 'grid';
+    noRes.style.display = 'none';
+    count.textContent = 'Showing ' + filtered.length + ' tour' + (filtered.length > 1 ? 's' : '');
+    container.innerHTML = '';
+    filtered.forEach(function(t) {
+      container.innerHTML += buildCard(t);
+    });
+  }
+}
+
+function filterByCategory(btn, cat) {
+  currentCategory = cat;
+  document.querySelectorAll('.filter-btn').forEach(function(b) { b.classList.remove('active'); });
+  btn.classList.add('active');
+  renderCards();
+}
+
+function filterTours() { renderCards(); }
+
+window.onload = function() {
+  var params = new URLSearchParams(window.location.search);
+  var q = params.get('search');
+  if (q) document.getElementById('destSearch').value = q;
+  renderCards();
+};
+</script>
+<script>
+(function(){
+  try {
+    var u = JSON.parse(localStorage.getItem('tn_current_user') || 'null');
+    var l = document.getElementById('navAuthLink');
+    if (!l) return;
+    if (u) { l.textContent = '\u{1F464} ' + u.fname; l.href = 'signin.html'; }
+    else { l.textContent = 'Sign In'; l.href = 'signin.html'; }
+  } catch(e) {}
+})();
+</script>
+</body>
+</html>

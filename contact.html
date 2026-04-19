@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact – TripNest</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    .contact-body {
+      display: grid; grid-template-columns: 1fr 1.4fr;
+      gap: 50px; padding: 60px; align-items: start;
+    }
+    .contact-info h2 { font-family: 'Playfair Display', serif; font-size: 1.8rem; color: #1e3a2f; margin-bottom: 16px; }
+    .contact-info > p { color: #7a7a6e; line-height: 1.75; margin-bottom: 30px; }
+    .contact-details { display: flex; flex-direction: column; gap: 20px; }
+    .contact-item { display: flex; gap: 14px; align-items: flex-start; }
+    .contact-icon {
+      width: 42px; height: 42px; border-radius: 50%;
+      background: #f5f0e8; color: #c8933a;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; flex-shrink: 0;
+    }
+    .contact-item h4 { font-size: 0.85rem; font-weight: 500; color: #1e3a2f; margin-bottom: 3px; }
+    .contact-item p { color: #7a7a6e; font-size: 0.88rem; }
+    .contact-form-card {
+      background: #fff; border-radius: 16px;
+      padding: 40px; box-shadow: 0 8px 28px rgba(30,58,47,0.10);
+    }
+    .contact-form-card h3 { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: #1e3a2f; margin-bottom: 26px; }
+    .contact-confirm {
+      display: none; text-align: center; padding: 50px 20px;
+    }
+    .contact-confirm .confirm-icon { font-size: 3.5rem; margin-bottom: 14px; }
+    .contact-confirm h3 { font-family: 'Playfair Display', serif; color: #1e3a2f; font-size: 1.7rem; margin-bottom: 10px; }
+    .contact-confirm p { color: #7a7a6e; margin-bottom: 24px; }
+    @media (max-width: 900px) {
+      .contact-body { grid-template-columns: 1fr; gap: 30px; padding: 40px 22px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="index.html">Trip<span>Nest</span></a>
+  <ul id="navMenu">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="destinations.html">Destinations</a></li>
+    <li><a href="about.html">About Us</a></li>
+    <li><a href="contact.html" class="active-link">Contact</a></li>
+    <li><a href="payment.html">💳 Payment</a></li>
+    <li><a href="signin.html" id="navAuthLink">Sign In</a></li>
+    <li><a href="booking.html" class="nav-btn">Book Now</a></li>
+  </ul>
+  <button class="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div style="padding-top:68px">
+  <div class="page-hero">
+    <span class="section-tag">Get In Touch</span>
+    <h1>We'd Love to Hear From You</h1>
+    <p>Have a question about a tour? We're here to help.</p>
+  </div>
+
+  <div class="contact-body">
+    <div class="contact-info">
+      <h2>Contact Information</h2>
+      <p>Reach out through any of the channels below or fill the form and we'll reply within 24 hours.</p>
+      <div class="contact-details">
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div><h4>Our Office</h4><p>12 Explorer Street, Chennai, India</p></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div><h4>Phone</h4><p>+91 98765 43210</p></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">✉️</div>
+          <div><h4>Email</h4><p><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="573f323b3b381723253e27393224237934383a">[email&#160;protected]</a></p></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🕐</div>
+          <div><h4>Working Hours</h4><p>Mon–Sat, 9 AM – 6 PM IST</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form-card">
+      <div id="contactFormWrap">
+        <h3>Send Us a Message</h3>
+
+        <div class="form-group" id="cfg-name">
+          <label>Your Name *</label>
+          <input type="text" id="cname" placeholder="John Doe">
+          <div class="error-msg"></div>
+        </div>
+
+        <div class="form-group" id="cfg-email">
+          <label>Email Address *</label>
+          <input type="email" id="cemail" placeholder="john@email.com">
+          <div class="error-msg"></div>
+        </div>
+
+        <div class="form-group" id="cfg-phone">
+          <label>Phone Number *</label>
+          <input type="tel" id="cphone" placeholder="+91 98765 43210">
+          <div class="error-msg"></div>
+        </div>
+
+        <div class="form-group">
+          <label>Subject</label>
+          <select>
+            <option>Tour Enquiry</option>
+            <option>Booking Support</option>
+            <option>Cancellation / Refund</option>
+            <option>General Question</option>
+          </select>
+        </div>
+
+        <div class="form-group" id="cfg-msg">
+          <label>Message *</label>
+          <textarea id="cmessage" rows="4" placeholder="Tell us how we can help..."></textarea>
+          <div class="error-msg"></div>
+        </div>
+
+        <button class="form-submit" onclick="submitContact()">Send Message 📩</button>
+      </div>
+
+      <div class="contact-confirm" id="contactConfirm">
+        <div class="confirm-icon">✅</div>
+        <h3>Message Sent!</h3>
+        <p>Thanks for reaching out. We'll reply to your email within 24 hours.</p>
+        <a href="index.html" class="btn-primary">Back to Home</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <a class="logo" href="index.html">Trip<span>Nest</span></a>
+  <p>© 2025 TripNest. All rights reserved.</p>
+  <p>Your trusted travel partner for unforgettable journeys.</p>
+  
+</footer>
+
+<script src="tours.js"></script>
+<script src="validate.js"></script>
+<script>
+function getCurrentUser() {
+  try { return JSON.parse(localStorage.getItem('tn_current_user') || 'null'); } catch(e) { return null; }
+}
+function updateNavAuth() {
+  var user = getCurrentUser();
+  var link = document.getElementById('navAuthLink');
+  if (!link) return;
+  if (user) {
+    link.textContent = '👤 ' + user.fname;
+    link.href = 'signin.html';
+  } else {
+    link.textContent = 'Sign In';
+    link.href = 'signin.html?from=' + encodeURIComponent(window.location.href);
+  }
+}
+window.onload = function() {
+  updateNavAuth();
+  var user = getCurrentUser();
+  if (user) {
+    document.getElementById('cname').value = user.name || '';
+    document.getElementById('cemail').value = user.email || '';
+    document.getElementById('cphone').value = user.phone || '';
+  }
+};
+function submitContact() {
+  var valid = true;
+
+  if (!validateRequired('cname', 'cfg-name', 'Name')) valid = false;
+  if (!validateEmail('cemail', 'cfg-email')) valid = false;
+  if (!validatePhone('cphone', 'cfg-phone')) valid = false;
+  if (!validateMinLength('cmessage', 'cfg-msg', 10, 'Message')) val
